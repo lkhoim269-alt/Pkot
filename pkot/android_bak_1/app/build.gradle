@@ -1,0 +1,38 @@
+plugins {
+  id "com.android.application"
+  id "dev.flutter.flutter-gradle-plugin"
+}
+
+def lp = new Properties()
+def lpf = rootProject.file("local.properties")
+if (lpf.exists()) lpf.withInputStream { lp.load(it) }
+def GMAPS = lp.getProperty("GMAPS_API_KEY") ?: System.getenv("GMAPS_API_KEY") ?: ""
+
+android {
+  namespace "com.pkot.pkot"
+  compileSdkVersion 33       // hợp với AGP 7.4.2
+
+  defaultConfig {
+    applicationId "com.pkot.pkot"
+    minSdkVersion 21
+    targetSdkVersion 33
+    versionCode 1
+    versionName "1.0"
+    multiDexEnabled true
+    manifestPlaceholders = [ GMAPS_API_KEY: GMAPS ]
+  }
+
+  buildTypes {
+    release { minifyEnabled false; shrinkResources false; signingConfig signingConfigs.debug }
+    debug   { signingConfig signingConfigs.debug }
+  }
+
+  packagingOptions { resources { excludes += ["META-INF/*"] } }
+
+  compileOptions {
+    sourceCompatibility JavaVersion.VERSION_17
+    targetCompatibility JavaVersion.VERSION_17
+  }
+}
+
+dependencies { }

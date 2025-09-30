@@ -1,0 +1,40 @@
+
+plugins {
+    id "com.android.application"
+    id "dev.flutter.flutter-gradle-plugin"
+}
+
+def localProps = new Properties()
+def f = rootProject.file("local.properties")
+if (f.exists()) { f.withInputStream { localProps.load(it) } }
+def GMAPS_KEY = localProps.getProperty("GMAPS_API_KEY") ?: System.getenv("GMAPS_API_KEY") ?: ""
+
+android {
+    namespace "com.pkot.pkot"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.pkot.pkot"
+        minSdkVersion flutter.minSdkVersion
+        targetSdk 35
+        versionCode 1
+        versionName "1.0"
+        multiDexEnabled true
+        manifestPlaceholders = [ GMAPS_API_KEY: GMAPS_KEY ]
+    }
+
+    buildTypes {
+        release { minifyEnabled false; shrinkResources false; signingConfig signingConfigs.debug }
+        debug   { signingConfig signingConfigs.debug }
+    }
+
+    packagingOptions { resources { excludes += ["META-INF/*"] } }
+
+    // ❗ chỉ Java 17, KHÔNG kotlinOptions
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies { }

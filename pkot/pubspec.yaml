@@ -1,0 +1,29 @@
+# file: pubspec.yaml
+name: avoid_flood
+description: Ứng dụng cảnh báo/ngập + bản đồ
+publish_to: "none"
+
+environment:
+  sdk: ">=3.1.0 <4.0.0"   # phù hợp Flutter 3.13 (Dart 3.1.x)
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Giữ MapLibre nhưng hạ version để không đòi Dart 3.4
+  maplibre_gl: 0.20.0      # <— khóa cứng 0.20.0 (ổn trên Dart 3.1)
+  # nếu 0.20.0 vẫn xung đột repo khác, thử 0.19.0
+
+  # Google Maps có thể giữ version ổn định hơn với Flutter 3.13
+  google_maps_flutter: ^2.5.0
+
+  http: ^1.1.0
+  flutter_dotenv: ^5.1.0
+
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true

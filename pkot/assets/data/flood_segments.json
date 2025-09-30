@@ -1,0 +1,20 @@
+{
+  "segments": [
+    {
+      "id": "demo1",
+      "a": { "lat": 10.776, "lng": 106.700 },
+      "b": { "lat": 10.780, "lng": 106.705 },
+      "rain_threshold_mm_per_hr": 5,
+      "severity": 2,
+      "notes": "Đoạn hay ngập nhẹ"
+    },
+    {
+      "id": "demo2",
+      "a": { "lat": 10.770, "lng": 106.695 },
+      "b": { "lat": 10.772, "lng": 106.710 },
+      "rain_threshold_mm_per_hr": 10,
+      "severity": 3,
+      "notes": "Điểm trũng"
+    }
+  ]
+}

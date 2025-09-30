@@ -1,0 +1,15 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:name="${applicationName}"
+        android:label="PKot"
+        android:icon="@mipmap/ic_launcher">
+        <!-- Tuỳ chọn nếu dùng Google Maps ngay -->
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="${GMAPS_API_KEY}" />
+        <!-- V2 embedding -->
+        <meta-data android:name="flutterEmbedding" android:value="2" />
+    </application>
+
+</manifest>
